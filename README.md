@@ -104,35 +104,4 @@ Notes contain only `content` (required) — no title. Embedding vector is genera
 | `QDRANT_HOST` | `localhost` | Qdrant host |
 | `QDRANT_PORT` | `6333` | Qdrant REST port |
 
-## Project Structure
 
-```
-jroom36-notes/
-├── Makefile
-├── pom.xml
-├── docker-compose.yml
-├── Dockerfile
-├── notes-test-data.json
-├── .env.example
-├── .gitignore
-└── src/main/
-    ├── java/io/github/jroom36/notes/
-    │   ├── Jroom36NotesApplication.java
-    │   ├── controller/ReactiveNoteController.java
-    │   ├── service/ReactiveNoteService.java
-    │   ├── service/ReactiveEmbeddingService.java
-    │   ├── repository/ReactiveQdrantNoteRepository.java
-    │   ├── client/OllamaClient.java
-    │   ├── client/QdrantClient.java
-    │   ├── model/Note.java
-    │   ├── model/NoteRequest.java
-    │   ├── model/NoteDocument.java
-    │   ├── model/SearchResult.java
-    │   ├── config/OllamaConfig.java
-    │   ├── config/QdrantConfig.java
-    │   ├── config/WebClientConfig.java
-    │   └── exception/GlobalErrorHandler.java
-    └── resources/
-        ├── application.yml
-        └── application-docker.yml
-```
