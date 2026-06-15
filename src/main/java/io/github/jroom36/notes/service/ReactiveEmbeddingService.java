@@ -1,60 +1,50 @@
+/* (c) 2026 alexey-yurganov, MIT License */
+
 package io.github.jroom36.notes.service;
 
 import io.github.jroom36.notes.config.OllamaConfig;
+import io.github.jroom36.notes.model.Embedding;
+import lombok.AllArgsConstructor;
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.node.ObjectNode;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
-
-import java.util.ArrayList;
-import java.util.List;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 @Service
+@AllArgsConstructor
 public class ReactiveEmbeddingService {
     private static final String EMBEDDINGS_PATH = "/api/embeddings";
+    private static final String MODEL_FIELD = "model";
+    private static final String PROMPT_FIELD = "prompt";
 
-    private final WebClient webClient;
+    private WebClient webClient;
     private final ObjectMapper objectMapper;
-    private final String embeddingsModel;
+    private final OllamaConfig ollamaConfig;
 
-    public ReactiveEmbeddingService(WebClient.Builder webClientBuilder, ObjectMapper objectMapper, OllamaConfig config) {
+    public ReactiveEmbeddingService(WebClient.Builder webClientBuilder,
+            OllamaConfig ollamaConfig, ObjectMapper objectMapper) {
+        this.webClient = webClientBuilder.baseUrl(ollamaConfig.getHost()).build();
+        this.ollamaConfig = ollamaConfig;
         this.objectMapper = objectMapper;
-        this.embeddingsModel = config.getEmbeddingsModel();
-        this.webClient = webClientBuilder.baseUrl(config.getHost()).build();
     }
 
-    public Mono<List<Float>> generateEmbedding(String text) {
+    public Mono<Embedding> generateEmbedding(String text) {
         if (!StringUtils.hasText(text)) {
             return Mono.error(new IllegalArgumentException("Text must not be blank"));
         }
-
         return webClient.post()
                 .uri(EMBEDDINGS_PATH)
-                .bodyValue(makeEmbeddingBody(text))
+                .bodyValue(makeEmbeddingRequest((text)))
                 .retrieve()
                 .bodyToMono(JsonNode.class)
-                .mapNotNull(ReactiveEmbeddingService::parseEmbedding);
+                .mapNotNull(Embedding::parseEmbedding);
     }
 
-    private ObjectNode makeEmbeddingBody(String text) {
-        ObjectNode body = objectMapper.createObjectNode();
-        body.put("model", embeddingsModel);
-        body.put("prompt", text);
-        return body;
-    }
-
-    private static List<Float> parseEmbedding(JsonNode response) {
-        JsonNode embedding = response.get("embedding");
-        if (embedding == null || !embedding.isArray()) {
-            throw new RuntimeException("Invalid embedding response from Ollama");
-        }
-        List<Float> vector = new ArrayList<>(embedding.size());
-        for (JsonNode n : embedding) {
-            vector.add(n.floatValue());
-        }
-        return vector;
+    private ObjectNode makeEmbeddingRequest(String text) {
+        return objectMapper.createObjectNode()
+                .put(MODEL_FIELD, ollamaConfig.getEmbeddingsModel()).put(PROMPT_FIELD, text);
     }
 }

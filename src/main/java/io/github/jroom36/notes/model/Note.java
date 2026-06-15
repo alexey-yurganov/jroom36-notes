@@ -1,9 +1,9 @@
 package io.github.jroom36.notes.model;
+/* (c) 2026 alexey-yurganov, MIT License */
 
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

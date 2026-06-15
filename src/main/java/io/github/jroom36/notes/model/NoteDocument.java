@@ -1,3 +1,5 @@
+/* (c) 2026 alexey-yurganov, MIT License */
+
 package io.github.jroom36.notes.model;
 
 import java.util.List;
@@ -19,7 +21,7 @@ public class NoteDocument {
         return new Note().setId(id).fillFromMap(payload);
     }
 
-    public static NoteDocument fromNote(Note note, List<Float> embedding) {
-        return new NoteDocument(note.getId(), embedding, note.toMap());
+    public static NoteDocument fromNote(Note note, Embedding embedding) {
+        return new NoteDocument(note.getId(), embedding.vector(), note.toMap());
     }
 }

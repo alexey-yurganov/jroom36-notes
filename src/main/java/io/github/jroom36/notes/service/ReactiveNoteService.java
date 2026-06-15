@@ -1,3 +1,5 @@
+/* (c) 2026 alexey-yurganov, MIT License */
+
 package io.github.jroom36.notes.service;
 
 import io.github.jroom36.notes.model.Note;
@@ -58,12 +60,13 @@ public class ReactiveNoteService {
 
     public Flux<SearchResult> search(String query, int limit) {
         return embeddingService.generateEmbedding(query)
-                .flatMapMany(vector -> repository.search(vector, limit));
+                .flatMapMany(embedding -> repository.search(embedding.vector(), limit));
     }
 
     public Flux<SearchResult> searchWithThreshold(String query, float threshold, int limit) {
         return embeddingService.generateEmbedding(query)
-                .flatMapMany(vector -> repository.searchWithThreshold(vector, threshold, limit));
+                .flatMapMany(embedding ->
+                        repository.searchWithThreshold(embedding.vector(), threshold, limit));
     }
 
     public Flux<SearchResult> searchStream(String query, int limit) {

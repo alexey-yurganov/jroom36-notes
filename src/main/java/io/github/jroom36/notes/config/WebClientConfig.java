@@ -1,3 +1,5 @@
+/* (c) 2026 alexey-yurganov, MIT License */
+
 package io.github.jroom36.notes.config;
 
 import io.netty.channel.ChannelOption;
