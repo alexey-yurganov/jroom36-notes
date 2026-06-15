@@ -20,15 +20,14 @@ import java.util.Map;
 @Component
 public class QdrantClient {
 
-    private static final String COLLECTION = "notes";
-
     private final WebClient webClient;
     private final ObjectMapper objectMapper;
+    private final String collection;
 
     public QdrantClient(WebClient.Builder webClientBuilder, ObjectMapper objectMapper, QdrantConfig qdrantConfig) {
+        this.collection = qdrantConfig.getCollection();
         this.objectMapper = objectMapper;
-        String baseUrl = String.format("http://%s:%d", qdrantConfig.getHost(), qdrantConfig.getPort());
-        this.webClient = webClientBuilder.baseUrl(baseUrl).build();
+        this.webClient = webClientBuilder.baseUrl(qdrantConfig.buildBaseUrl()).build();
     }
 
     public Mono<Void> upsertPoint(NoteDocument doc) {
@@ -47,7 +46,7 @@ public class QdrantClient {
         });
 
         return webClient.put()
-                .uri("/collections/{collection}/points", COLLECTION)
+                .uri("/collections/{collection}/points", collection)
                 .bodyValue(body)
                 .retrieve()
                 .bodyToMono(String.class)
@@ -62,7 +61,7 @@ public class QdrantClient {
         ids.add(id);
 
         return webClient.post()
-                .uri("/collections/{collection}/points", COLLECTION)
+                .uri("/collections/{collection}/points", collection)
                 .bodyValue(body)
                 .retrieve()
                 .bodyToMono(JsonNode.class)
@@ -85,7 +84,7 @@ public class QdrantClient {
         body.put("with_payload", true);
 
         return webClient.post()
-                .uri("/collections/{collection}/points/scroll", COLLECTION)
+                .uri("/collections/{collection}/points/scroll", collection)
                 .bodyValue(body)
                 .retrieve()
                 .bodyToMono(JsonNode.class)
@@ -106,7 +105,7 @@ public class QdrantClient {
         points.add(id);
 
         return webClient.post()
-                .uri("/collections/{collection}/points/delete", COLLECTION)
+                .uri("/collections/{collection}/points/delete", collection)
                 .bodyValue(body)
                 .retrieve()
                 .bodyToMono(String.class)
@@ -131,7 +130,7 @@ public class QdrantClient {
         vector.forEach(vectorArr::add);
 
         return webClient.post()
-                .uri("/collections/{collection}/points/search", COLLECTION)
+                .uri("/collections/{collection}/points/search", collection)
                 .bodyValue(body)
                 .retrieve()
                 .bodyToMono(JsonNode.class)

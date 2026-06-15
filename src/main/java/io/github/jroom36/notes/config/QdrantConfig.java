@@ -4,8 +4,16 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@Setter @Getter @ConfigurationProperties(prefix = "qdrant")
+import static java.lang.String.format;
+
+@Setter @ConfigurationProperties(prefix = "qdrant")
 public class QdrantConfig {
     private String host = "localhost";
     private int port = 6334;
+    @Getter
+    private String collection = "notes";
+
+    public String buildBaseUrl() {
+        return format("http://%s:%d", host, port);
+    }
 }

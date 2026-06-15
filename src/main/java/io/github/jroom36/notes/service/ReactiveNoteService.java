@@ -33,13 +33,11 @@ public class ReactiveNoteService {
     }
 
     public Mono<Note> getNote(String id) {
-        return repository.findById(id)
-                .map(NoteDocument::toNote);
+        return repository.findById(id).map(NoteDocument::toNote);
     }
 
     public Flux<Note> getAllNotes(int page, int size) {
-        return repository.findAll(size, null)
-                .map(NoteDocument::toNote);
+        return repository.findAll(size, null).map(NoteDocument::toNote);
     }
 
     public Mono<Note> updateNote(String id, NoteRequest request) {
@@ -75,7 +73,6 @@ public class ReactiveNoteService {
     }
 
     public Flux<Note> bulkCreateNotes(List<NoteRequest> requests) {
-        return Flux.fromIterable(requests)
-                .flatMap(this::createNote, 5);
+        return Flux.fromIterable(requests).flatMap(this::createNote, 5);
     }
 }
