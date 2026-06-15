@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: jroom36-notes
+  main:
+    web-application-type: reactive
+
+server:
+  port: 8080
+
+qdrant:
+  host: ${QDRANT_HOST:localhost}
+  port: ${QDRANT_PORT:6333}
+
+ollama:
+  host: ${OLLAMA_HOST:http://localhost:11434}
+  embeddings-model: ${EMBEDDINGS_MODEL:nomic-embed-text}
+
+logging:
+  level:
+    io.github.jroom36.notes: DEBUG
+    org.springframework.web: INFO
+    reactor.netty: INFO
