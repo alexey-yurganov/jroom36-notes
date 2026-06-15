@@ -26,8 +26,7 @@ public class ReactiveNoteService {
         Note note = new Note(request.getContent());
         return embeddingService.generateEmbedding(note.getContent())
                 .flatMap(embedding -> {
-                    note.setEmbedding(embedding);
-                    NoteDocument doc = NoteDocument.fromNote(note);
+                    NoteDocument doc = NoteDocument.fromNote(note, embedding);
                     return repository.save(doc).thenReturn(note);
                 });
     }
@@ -47,8 +46,7 @@ public class ReactiveNoteService {
                     note.setContent(request.getContent());
                     return embeddingService.generateEmbedding(note.getContent())
                             .flatMap(embedding -> {
-                                note.setEmbedding(embedding);
-                                NoteDocument doc = NoteDocument.fromNote(note);
+                                NoteDocument doc = NoteDocument.fromNote(note, embedding);
                                 return repository.save(doc).thenReturn(note);
                             });
                 });
