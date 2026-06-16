@@ -10,6 +10,7 @@ server:
 qdrant:
   host: ${QDRANT_HOST:localhost}
   port: ${QDRANT_PORT:6333}
+  collection: ${QDRANT_COLLECTION:notes}
 
 ollama:
   host: ${OLLAMA_HOST:http://localhost:11434}

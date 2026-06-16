@@ -13,7 +13,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableAsync
 @EnableScheduling
 public class Jroom36NotesApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(Jroom36NotesApplication.class, args);
     }

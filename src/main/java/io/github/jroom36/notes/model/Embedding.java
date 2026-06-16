@@ -21,5 +21,4 @@ public record Embedding(List<Float> vector) {
 		}
 		return new Embedding(vector);
 	}
-
 }

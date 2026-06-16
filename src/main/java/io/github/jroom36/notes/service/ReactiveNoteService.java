@@ -5,6 +5,7 @@ package io.github.jroom36.notes.service;
 import io.github.jroom36.notes.model.Note;
 import io.github.jroom36.notes.model.NoteDocument;
 import io.github.jroom36.notes.model.NoteRequest;
+import io.github.jroom36.notes.model.SearchRequest;
 import io.github.jroom36.notes.model.SearchResult;
 import io.github.jroom36.notes.repository.ReactiveQdrantNoteRepository;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import java.util.List;
 
 @Service
 public class ReactiveNoteService {
+    private static final double DEFAULT_THRESHOLD = 0.0;
 
     private final ReactiveQdrantNoteRepository repository;
     private final ReactiveEmbeddingService embeddingService;
@@ -25,7 +27,7 @@ public class ReactiveNoteService {
     }
 
     public Mono<Note> createNote(NoteRequest request) {
-        Note note = new Note(request.getContent());
+        Note note = new Note(request.content());
         return embeddingService.generateEmbedding(note.getContent())
                 .flatMap(embedding -> {
                     NoteDocument doc = NoteDocument.fromNote(note, embedding);
@@ -45,7 +47,7 @@ public class ReactiveNoteService {
         return repository.findById(id)
                 .flatMap(existingDoc -> {
                     Note note = existingDoc.toNote();
-                    note.setContent(request.getContent());
+                    note.setContent(request.content());
                     return embeddingService.generateEmbedding(note.getContent())
                             .flatMap(embedding -> {
                                 NoteDocument doc = NoteDocument.fromNote(note, embedding);
@@ -60,13 +62,12 @@ public class ReactiveNoteService {
 
     public Flux<SearchResult> search(String query, int limit) {
         return embeddingService.generateEmbedding(query)
-                .flatMapMany(embedding -> repository.search(embedding.vector(), limit));
+                .flatMapMany(embedding -> repository.search(new SearchRequest(embedding, DEFAULT_THRESHOLD, limit)));
     }
 
     public Flux<SearchResult> searchWithThreshold(String query, float threshold, int limit) {
         return embeddingService.generateEmbedding(query)
-                .flatMapMany(embedding ->
-                        repository.searchWithThreshold(embedding.vector(), threshold, limit));
+                .flatMapMany(embedding -> repository.search(new SearchRequest(embedding, threshold, limit)));
     }
 
     public Flux<SearchResult> searchStream(String query, int limit) {

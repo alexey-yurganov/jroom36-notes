@@ -10,6 +10,7 @@ server:
 qdrant:
   host: ${QDRANT_HOST:qdrant}
   port: ${QDRANT_PORT:6333}
+  collection: ${QDRANT_COLLECTION:notes}
 
 ollama:
   host: ${OLLAMA_HOST:http://host.docker.internal:11434}
