@@ -2,4 +2,4 @@
 
 package io.github.jroom36.notes.model;
 
-public record SearchResult(Note note, double score){}
+public record SearchResult(Note note, Double score){}

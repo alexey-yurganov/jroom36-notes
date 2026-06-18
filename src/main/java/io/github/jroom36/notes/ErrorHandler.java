@@ -1,6 +1,6 @@
 /* (c) 2026 alexey-yurganov, MIT License */
 
-package io.github.jroom36.notes.exception;
+package io.github.jroom36.notes;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -14,7 +14,7 @@ import reactor.core.publisher.Mono;
 import java.net.URI;
 
 @RestControllerAdvice
-public class GlobalErrorHandler {
+public class ErrorHandler {
 
     @ExceptionHandler(WebExchangeBindException.class)
     public Mono<ProblemDetail> handleValidation(WebExchangeBindException ex, ServerWebExchange exchange) {

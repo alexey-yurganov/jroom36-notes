@@ -143,7 +143,7 @@ clean-qdrant: ## Remove Qdrant container and volumes
 run-app: check-java ## Run Spring Boot application locally
 	@echo "$(GREEN)Starting $(PROJECT_NAME) Spring Boot application...$(RESET)"
 	@$(JAVA_ACTIVATE) export QDRANT_HOST=localhost && \
-	 export QDRANT_PORT=6333 && \
+	 export QDRANT_PORT=6334 && \
 	 export OLLAMA_HOST=http://localhost:11434 && \
 	 export EMBEDDINGS_MODEL=$(EMBEDDINGS_MODEL) && \
 	 mvn spring-boot:run -Dspring-boot.run.profiles=default
