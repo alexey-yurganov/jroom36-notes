@@ -1,12 +1,12 @@
-FROM eclipse-temurin:25-jdk AS builder
+FROM eclipse-temurin:25-jdk-alpine AS builder
+RUN apk add --no-cache maven
 WORKDIR /app
-RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
 COPY pom.xml .
-RUN mvn dependency:go-offline -DskipTests --no-transfer-progress
+RUN --mount=type=cache,target=/root/.m2 mvn dependency:go-offline -DskipTests --no-transfer-progress
 COPY src src
-RUN mvn package -DskipTests --no-transfer-progress -Dspring-boot.run.jvmArguments="--enable-preview"
+RUN --mount=type=cache,target=/root/.m2 mvn package -DskipTests --no-transfer-progress -Dspring-boot.run.jvmArguments="--enable-preview"
 
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
 EXPOSE 8080

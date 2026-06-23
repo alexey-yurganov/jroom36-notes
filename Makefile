@@ -157,7 +157,7 @@ test-app: check-java ## Run tests
 	@echo "$(GREEN)Running tests for $(PROJECT_NAME)...$(RESET)"
 	@$(JAVA_ACTIVATE) mvn test
 
-docker-build: build-app ## Build Docker image for Spring app
+docker-build: ## Build Docker image for Spring app
 	@echo "$(GREEN)Building Docker image for $(PROJECT_NAME)...$(RESET)"
 	@docker build -t $(PROJECT_NAME):latest .
 	@echo "$(GREEN)✓ Docker image built: $(PROJECT_NAME):latest$(RESET)"

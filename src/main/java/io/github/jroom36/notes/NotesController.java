@@ -33,6 +33,7 @@ import static org.springframework.http.ResponseEntity.notFound;
 @AllArgsConstructor
 public class NotesController {
     private final NotesService noteService;
+    private final RAGService ragService;
 
     @PostMapping
     public Mono<ResponseEntity<Note>> createNote(@Valid @RequestBody NoteRequest request) {
@@ -65,5 +66,13 @@ public class NotesController {
             @RequestParam(defaultValue = "0.5") float threshold,
             @RequestParam(defaultValue = "10") @Min(1) @Max(100) int limit) {
         return noteService.search(SearchRequest.builder().query(q).topK(limit).similarityThreshold(threshold).build());
+    }
+
+    @GetMapping("/ask")
+    public Mono<String> ask(
+            @RequestParam String q,
+            @RequestParam(defaultValue = "0.5") float threshold,
+            @RequestParam(defaultValue = "10") @Min(1) @Max(100) int limit) {
+        return ragService.ask(SearchRequest.builder().query(q).topK(limit).similarityThreshold(threshold).build());
     }
 }
